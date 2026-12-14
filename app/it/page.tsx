@@ -10,7 +10,7 @@ import { formatAmmanTime } from "@/lib/format";
 import { SITE_URL, pageMeta } from "@/lib/seo";
 
 const DESCRIPTION =
-  "Freelance web development, Power BI dashboards, and data analysis from Amman, Jordan. Websites, business intelligence, and automation that turn your data into decisions.";
+  "Freelance web development, Power BI dashboards, and data analysis from Amman, Jordan. Websites, reporting, and automation that turn data into decisions.";
 
 // Title kept short enough that the "· Aiham AlRawashdeh" template suffix still
 // fits inside the ~60 characters Google renders before truncating.

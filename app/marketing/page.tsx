@@ -8,7 +8,7 @@ import { formatAmmanTime } from "@/lib/format";
 import { SITE_URL, pageMeta } from "@/lib/seo";
 
 const DESCRIPTION =
-  "Freelance digital marketing from Amman, Jordan: SEO, Google and Meta ads, social media, and analytics that close the loop between spend and results, in Arabic and English.";
+  "Freelance digital marketing from Amman, Jordan: SEO, Google and Meta ads, social media, and analytics that tie spend to results, in Arabic and English.";
 
 // Shortened so the template suffix still fits inside the rendered SERP title.
 export const metadata = pageMeta({

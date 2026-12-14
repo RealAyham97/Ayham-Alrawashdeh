@@ -32,7 +32,7 @@ export const services: Service[] = [
     en: {
       metaTitle: "Freelance Power BI Dashboard Developer",
       metaDescription:
-        "Freelance Power BI dashboards and business intelligence from Amman, Jordan. KPI dashboards, automated reporting, and BI consulting for teams across MENA, remote worldwide.",
+        "Freelance Power BI dashboards from Amman, Jordan. KPI dashboards, automated reporting, and business intelligence for teams across MENA, remote worldwide.",
       h1: "Power BI Dashboards & Business Intelligence",
       intro: [
         'I\'m a freelance Power BI developer and business intelligence consultant. I turn scattered spreadsheets and disconnected systems into a single dashboard that answers "how is the business doing?" at a glance, with numbers everyone trusts.',
@@ -72,9 +72,9 @@ export const services: Service[] = [
       serviceType: "Power BI dashboard development and business intelligence",
     },
     ar: {
-      metaTitle: "محلل بيانات Power BI مستقل | تصميم لوحات معلومات وتقارير تفاعلية",
+      metaTitle: "تصميم لوحات معلومات Power BI | مستقل",
       metaDescription:
-        "خدمات Power BI مستقلة من عمّان: تصميم لوحات معلومات (داشبورد) تفاعلية وتقارير آلية تساعدك على متابعة أداء عملك واتخاذ قرارات أسرع. أعمل عن بُعد مع عملاء في السعودية والإمارات وكل المنطقة العربية.",
+        "خدمات Power BI مستقلة من عمّان: لوحات معلومات (داشبورد) تفاعلية وتقارير آلية لمتابعة أداء عملك. أعمل عن بُعد مع عملاء في السعودية والإمارات والمنطقة العربية.",
       h1: "لوحات معلومات Power BI وذكاء الأعمال",
       intro: [
         "أعمل كمحلل بيانات مستقل متخصص في Power BI. أحوّل ملفات الإكسل المتناثرة والأنظمة المنفصلة إلى لوحة معلومات واحدة تجيب عن سؤال «كيف يسير العمل؟» بنظرة واحدة، بأرقام يثق بها الجميع.",
@@ -120,7 +120,7 @@ export const services: Service[] = [
     en: {
       metaTitle: "Freelance Data & Business Analyst",
       metaDescription:
-        "Freelance data analysis and business analysis from Amman, Jordan. KPI frameworks, ad-hoc analysis, and clear recommendations that turn your numbers into decisions. Remote across MENA.",
+        "Freelance data and business analysis from Amman, Jordan. KPI frameworks, ad-hoc analysis, and clear recommendations that turn your numbers into decisions.",
       h1: "Data Analysis & Business Analysis",
       intro: [
         "I'm a freelance data analyst and business analyst. Before I built dashboards or ran campaigns, analysis was the job: finding where a business bleeds value, defining the metrics that expose it, and turning messy numbers into a decision someone can act on.",
@@ -160,9 +160,9 @@ export const services: Service[] = [
       serviceType: "Data analysis and business analysis consulting",
     },
     ar: {
-      metaTitle: "محلل بيانات وأعمال مستقل | تحليل البيانات لقرارات أفضل",
+      metaTitle: "محلل بيانات وأعمال مستقل",
       metaDescription:
-        "خدمات تحليل بيانات وتحليل أعمال مستقلة من عمّان: تحديد مؤشرات الأداء، تحليل المبيعات والتسويق والعمليات، وتوصيات واضحة تحوّل أرقامك إلى قرارات. أعمل عن بُعد في كل المنطقة العربية.",
+        "تحليل بيانات وتحليل أعمال من عمّان: تحديد مؤشرات الأداء، وتحليل المبيعات والتسويق والعمليات، وتوصيات واضحة تحوّل أرقامك إلى قرارات. عن بُعد في المنطقة العربية.",
       h1: "تحليل البيانات وتحليل الأعمال",
       intro: [
         "أعمل كمحلل بيانات ومحلل أعمال مستقل. قبل أن أبني لوحات المعلومات أو أدير الحملات، كان التحليل هو مهنتي الأساسية: اكتشاف أين يخسر العمل قيمته، وتحديد المؤشرات التي تكشف ذلك، وتحويل الأرقام المبعثرة إلى قرار يمكن تنفيذه.",
@@ -208,7 +208,7 @@ export const services: Service[] = [
     en: {
       metaTitle: "Freelance Web Developer for Web Apps",
       metaDescription:
-        "Freelance web development from Amman, Jordan: fast, SEO-ready websites and web apps built with Next.js and React. Fixed-scope builds for startups and small businesses across MENA.",
+        "Freelance web development from Amman, Jordan: fast, SEO-ready websites and web apps in Next.js and React. Fixed-scope builds for small businesses across MENA.",
       h1: "Website & Web App Development",
       intro: [
         "I'm a freelance web developer building websites and web applications that load fast, rank well, and are easy to maintain. I work with a modern stack (Next.js, React, TypeScript, and Tailwind), and every build ships SEO-ready: clean structure, metadata, sitemaps, and performance budgets from day one.",
@@ -250,7 +250,7 @@ export const services: Service[] = [
     ar: {
       metaTitle: "تصميم وبرمجة مواقع | مطور ويب مستقل",
       metaDescription:
-        "خدمات تصميم وبرمجة مواقع مستقلة من عمّان: مواقع سريعة وجاهزة لمحركات البحث وتطبيقات ويب مبنية بأحدث التقنيات (Next.js و React) وبسعر ثابت متفق عليه. أعمل عن بُعد في كل المنطقة العربية.",
+        "تصميم وبرمجة مواقع من عمّان: مواقع سريعة وجاهزة لمحركات البحث وتطبيقات ويب مبنية بـ Next.js و React، وبسعر ثابت متفق عليه مسبقاً. عن بُعد في المنطقة العربية.",
       h1: "تصميم وبرمجة المواقع وتطبيقات الويب",
       intro: [
         "أعمل كمطور ويب مستقل، أبني مواقع وتطبيقات ويب سريعة التحميل وسهلة الصيانة وجاهزة للظهور في نتائج البحث. أستخدم أحدث التقنيات مثل Next.js و React و TypeScript، وكل موقع أسلّمه يكون مجهزاً لتحسين محركات البحث (SEO) من اليوم الأول: بنية نظيفة وبيانات وصفية وخرائط موقع وأداء عالٍ.",
@@ -296,7 +296,7 @@ export const services: Service[] = [
     en: {
       metaTitle: "Freelance Digital Marketing: SEO & Ads",
       metaDescription:
-        "Freelance digital marketing from Amman, Jordan: SEO, Google and Meta ads, and analytics that tie every dirham of spend to results. Bilingual Arabic-English campaigns across MENA.",
+        "Freelance digital marketing from Amman, Jordan: SEO, Google and Meta ads, and analytics that tie spend to results. Arabic and English campaigns across MENA.",
       h1: "SEO, Paid Ads & Marketing Analytics",
       intro: [
         "I'm a freelance digital marketer who runs marketing like an analyst: every campaign, post, and keyword gets wired to analytics, so spend traces to outcomes instead of impressions. Paid acquisition on Google, Meta, and Snapchat; SEO that wins the searches your customers actually type; and reporting a founder can read in five minutes.",
@@ -336,9 +336,9 @@ export const services: Service[] = [
       serviceType: "Digital marketing, SEO, and paid advertising",
     },
     ar: {
-      metaTitle: "خدمات التسويق الرقمي | سيو، إعلانات ممولة، وتحليلات",
+      metaTitle: "التسويق الرقمي | سيو وإعلانات ممولة",
       metaDescription:
-        "مسوّق رقمي مستقل من عمّان: تحسين محركات البحث (سيو)، إدارة الإعلانات الممولة على جوجل وميتا وسناب شات، وتحليلات تربط كل ما تنفقه بالنتائج. حملات بالعربية والإنجليزية في كل المنطقة.",
+        "مسوّق رقمي مستقل من عمّان: تحسين محركات البحث (سيو)، وإعلانات ممولة على جوجل وميتا وسناب شات، وتحليلات تربط كل ما تنفقه بالنتائج. عن بُعد في المنطقة العربية.",
       h1: "التسويق الرقمي: سيو وإعلانات ممولة وتحليلات",
       intro: [
         "أعمل كمسوّق رقمي مستقل أدير التسويق بعقلية المحلل: كل حملة ومنشور وكلمة مفتاحية تُربط بالتحليلات، ليصبح الإنفاق مرتبطاً بالنتائج لا بعدد المشاهدات. إعلانات ممولة على جوجل وميتا وسناب شات، وتحسين محركات البحث (SEO) للكلمات التي يكتبها عملاؤك فعلاً، وتقارير يفهمها صاحب العمل في خمس دقائق.",

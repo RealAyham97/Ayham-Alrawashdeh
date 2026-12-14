@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import type { ReactNode } from "react";
 
 function parseInline(text: string): ReactNode[] {
@@ -16,16 +17,17 @@ function parseInline(text: string): ReactNode[] {
         </strong>,
       );
     } else if (match[2] && match[3]) {
+      const external = !match[3].startsWith("/");
       nodes.push(
-        <a
+        <Link
           key={match.index}
           href={match[3]}
-          target="_blank"
-          rel="noreferrer noopener"
+          target={external ? "_blank" : undefined}
+          rel={external ? "noreferrer noopener" : undefined}
           className="text-accent underline underline-offset-2 hover:text-text"
         >
           {match[2]}
-        </a>,
+        </Link>,
       );
     }
     last = match.index + match[0].length;

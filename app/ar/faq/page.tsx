@@ -1,9 +1,9 @@
 import { JsonLd } from "@/components/json-ld";
+import { LanguageLink } from "@/components/language-link";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { pageMeta } from "@/lib/seo";
-import Link from "next/link";
 
 export const metadata = pageMeta({
   title: "الأسئلة الشائعة",
@@ -72,14 +72,7 @@ export default function ArabicFAQPage() {
               <h1 className="t-display-l text-text">الأسئلة الشائعة</h1>
             </Reveal>
             <Reveal>
-              <Link
-                href="/faq"
-                lang="en"
-                dir="ltr"
-                className="t-mono-label mt-2 inline-flex min-h-[44px] items-center text-text-muted underline underline-offset-4 hover:text-text"
-              >
-                Read this page in English
-              </Link>
+              <LanguageLink href="/faq" to="en" />
             </Reveal>
           </section>
 

@@ -1,4 +1,5 @@
 import { JsonLd } from "@/components/json-ld";
+import { LanguageLink } from "@/components/language-link";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -7,7 +8,7 @@ import { pageMeta } from "@/lib/seo";
 export const metadata = pageMeta({
   title: "FAQ",
   description:
-    "Answers to common questions about working with Aiham AlRawashdeh on freelance web development, Power BI dashboards, data analysis, and digital marketing projects.",
+    "Common questions about working with Aiham AlRawashdeh on freelance web development, Power BI dashboards, data analysis, and digital marketing.",
   path: "/faq",
   languages: { en: "/faq", ar: "/ar/faq", "x-default": "/faq" },
 });
@@ -70,6 +71,9 @@ export default function FAQPage() {
         <section className="u-gutter rule-b pt-8 pb-8">
           <Reveal>
             <h1 className="t-display-l text-text">FAQ</h1>
+          </Reveal>
+          <Reveal>
+            <LanguageLink href="/ar/faq" to="ar" />
           </Reveal>
         </section>
 

@@ -388,6 +388,9 @@ button.shadow-hard-sm:active {
 .btn-hard:lang(ar) {
   font-size: 0.9375rem;
 }
+.t-mono-label:lang(ar) {
+  font-size: 0.875rem;
+}
 
 @media (prefers-reduced-motion: reduce) {
   .btn-hard:hover {

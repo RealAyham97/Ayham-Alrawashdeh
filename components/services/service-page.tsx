@@ -1,16 +1,20 @@
 import { JsonLd } from "@/components/json-ld";
+import { LanguageLink } from "@/components/language-link";
 import { Reveal } from "@/components/reveal";
+import { posts } from "@/content/posts";
 import { profile } from "@/content/profile";
-import type { Service } from "@/content/services";
+import { type Service, services } from "@/content/services";
 import { SITE_URL } from "@/lib/seo";
 import Link from "next/link";
 
 type Locale = "en" | "ar";
 
-const OTHER_LOCALE_LINK: Record<Locale, string> = {
-  en: "اقرأ هذه الصفحة بالعربية",
-  ar: "Read this page in English",
+const FAQ_LINK: Record<Locale, { href: string; label: string }> = {
+  en: { href: "/faq", label: "More common questions" },
+  ar: { href: "/ar/faq", label: "المزيد من الأسئلة الشائعة" },
 };
+
+const RELATED_TITLE: Record<Locale, string> = { en: "Related", ar: "خدمات أخرى" };
 
 const HOME_CRUMB: Record<Locale, string> = { en: "Home", ar: "الرئيسية" };
 
@@ -26,6 +30,17 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
   const content = service[locale];
   const paths = pathsFor(service);
   const otherLocale: Locale = locale === "en" ? "ar" : "en";
+
+  const related = [
+    ...services
+      .filter((s) => s.slug !== service.slug)
+      .map((s) => ({ href: pathsFor(s)[locale], label: s.label[locale] })),
+    // Posts are English only.
+    ...(locale === "en" ? posts.filter((p) => p.service === service.slug) : []).map((p) => ({
+      href: `/blog/${p.slug}`,
+      label: p.metaTitle ?? p.title,
+    })),
+  ];
 
   const serviceJsonLd = {
     "@context": "https://schema.org",
@@ -79,14 +94,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
           <h1 className="t-display-m max-w-5xl text-text">{content.h1}</h1>
         </Reveal>
         <Reveal>
-          <Link
-            href={paths[otherLocale]}
-            lang={otherLocale}
-            dir={otherLocale === "ar" ? "rtl" : "ltr"}
-            className="t-mono-label mt-2 inline-flex min-h-[44px] items-center text-text-muted underline underline-offset-4 hover:text-text"
-          >
-            {OTHER_LOCALE_LINK[locale]}
-          </Link>
+          <LanguageLink href={paths[otherLocale]} to={otherLocale} />
         </Reveal>
       </section>
 
@@ -129,12 +137,38 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
                 </div>
               ))}
             </dl>
+            <Link
+              href={FAQ_LINK[locale].href}
+              className="inline-flex min-h-[44px] items-center text-text underline underline-offset-4 hover:text-accent"
+            >
+              {FAQ_LINK[locale].label}
+            </Link>
           </Reveal>
 
           <Reveal>
             <Link href="/contact" className="btn-hard is-primary">
               {content.cta}
             </Link>
+          </Reveal>
+
+          <Reveal>
+            <nav aria-labelledby="related" className="rule-t pt-8">
+              <h2 id="related" className="t-display-s mb-2 text-text">
+                {RELATED_TITLE[locale]}
+              </h2>
+              <ul>
+                {related.map((link) => (
+                  <li key={link.href}>
+                    <Link
+                      href={link.href}
+                      className="inline-flex min-h-[44px] items-center text-lg text-text underline underline-offset-4 hover:text-accent"
+                    >
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           </Reveal>
         </div>
       </section>

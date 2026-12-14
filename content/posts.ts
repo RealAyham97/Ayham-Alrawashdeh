@@ -1,9 +1,13 @@
 export type Post = {
   title: string;
+  /** Shorter title for search results, without the site-name suffix. */
+  metaTitle?: string;
   description: string;
   slug: string;
   date: string;
   tags: string[];
+  /** Slug of the service this post supports; that page links back here. */
+  service?: string;
   body: string;
 };
 
@@ -11,14 +15,16 @@ export const posts: Post[] = [
   {
     title:
       "MENA Digital Marketing Trends 2026: Why Tech Investment Is Outpacing Marketing Maturity",
+    metaTitle: "MENA Digital Marketing Trends 2026",
     description:
-      "MENA digital marketing trends for 2026: Saudi ad spend is growing 23.5% a year, but data sovereignty, AI, and marketing maturity are still catching up. Here's why.",
+      "MENA digital marketing trends for 2026: Saudi ad spend is growing 23.5% a year, but data sovereignty, AI, and marketing maturity are still catching up.",
     slug: "mena-digital-marketing-trends-2026",
     date: "2026-06-24",
     tags: ["digital marketing", "MENA", "AI", "data sovereignty", "marketing strategy"],
+    service: "digital-marketing",
     body: `# MENA's Digital Paradox: Digital Marketing Trends Can't Keep Up With Tech Investment
 
-I split my time between two worlds that rarely get talked about together. As an analyst, I spend my days in dashboards, data pipelines, and performance numbers. As a digital marketer, I spend them in campaigns, creative briefs, and client reporting calls. Most weeks, those two worlds feel separate. But the more time I spend reading what's happening across MENA's digital marketing and tech scene, the more I'm convinced they're actually the same story, and that most coverage misses it by treating them as two beats instead of one.
+I split my time between two worlds that rarely get talked about together. As an analyst, I spend my days in [dashboards](/services/dashboards), data pipelines, and performance numbers. As a digital marketer, I spend them in campaigns, creative briefs, and client reporting calls. Most weeks, those two worlds feel separate. But the more time I spend reading what's happening across MENA's digital marketing and tech scene, the more I'm convinced they're actually the same story, and that most coverage misses it by treating them as two beats instead of one.
 
 Here's the pattern: the region is investing faster than it's learning to use what it builds. Tech valuations are climbing, ad budgets are swelling, and AI has moved from buzzword to boardroom priority. But underneath the headlines, both the IT side and the marketing side are wrestling with the same problem, capability hasn't caught up with capital.
 
@@ -52,7 +58,7 @@ For brands and marketers operating in MENA right now, three things matter more t
 
 MENA's digital economy isn't slowing down. The question for the next few years isn't whether the region keeps investing, it clearly will, but whether marketing strategy, data governance, and measurement discipline can grow up fast enough to match it.
 
-This intersection, where analysis meets execution, is exactly where I like to work. If you're a brand trying to close that gap between ad spend and real results, building out analytics, websites, or campaigns that actually connect, that's the kind of project I take on. Feel free to look around the rest of this site or reach out.
+This intersection, where analysis meets execution, is exactly where I like to work. If you're a brand trying to close that gap between ad spend and real results, building out [analytics](/services/data-analysis), [websites](/services/web-development), or [campaigns](/services/digital-marketing) that actually connect, that's the kind of project I take on. Feel free to look around the rest of this site or [reach out](/contact).
 
 ## Frequently Asked Questions
 
