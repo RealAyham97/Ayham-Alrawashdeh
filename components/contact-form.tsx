@@ -29,19 +29,20 @@ export function ContactForm() {
         setStatus("error");
       }
     } catch {
-      setErrorMsg("Something went wrong. Please try again later.");
+      setErrorMsg("Your message didn't send. Check your connection and try again.");
       setStatus("error");
     }
   }
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {/* Bait for bots; the action drops any message that fills it. */}
+      <div hidden>
+        <input name="topic" tabIndex={-1} autoComplete="off" aria-label="Leave this empty" />
+      </div>
       <div className="grid gap-5 sm:grid-cols-2">
-        <div className="space-y-1.5">
-          <label
-            htmlFor="name"
-            className="font-mono text-xs uppercase tracking-wider text-text-muted"
-          >
+        <div className="space-y-2">
+          <label htmlFor="name" className="t-mono-label block text-text-muted">
             Name
           </label>
           <input
@@ -49,16 +50,14 @@ export function ContactForm() {
             name="name"
             type="text"
             required
+            maxLength={100}
             autoComplete="name"
             placeholder="Your name"
-            className="w-full border-[3px] border-border bg-surface-1 px-4 py-3 text-base text-text placeholder:text-text-muted/50 outline-none transition focus:border-accent lg:text-sm"
+            className="w-full border-[3px] border-border bg-surface-1 px-4 py-3 text-base text-text placeholder:text-text-muted transition-colors focus:border-accent lg:text-sm"
           />
         </div>
-        <div className="space-y-1.5">
-          <label
-            htmlFor="email"
-            className="font-mono text-xs uppercase tracking-wider text-text-muted"
-          >
+        <div className="space-y-2">
+          <label htmlFor="email" className="t-mono-label block text-text-muted">
             Email
           </label>
           <input
@@ -66,45 +65,48 @@ export function ContactForm() {
             name="email"
             type="email"
             required
+            maxLength={254}
             autoComplete="email"
             placeholder="you@example.com"
-            className="w-full border-[3px] border-border bg-surface-1 px-4 py-3 text-base text-text placeholder:text-text-muted/50 outline-none transition focus:border-accent lg:text-sm"
+            className="w-full border-[3px] border-border bg-surface-1 px-4 py-3 text-base text-text placeholder:text-text-muted transition-colors focus:border-accent lg:text-sm"
           />
         </div>
       </div>
 
-      <div className="space-y-1.5">
-        <label
-          htmlFor="message"
-          className="font-mono text-xs uppercase tracking-wider text-text-muted"
-        >
+      <div className="space-y-2">
+        <label htmlFor="message" className="t-mono-label block text-text-muted">
           Message
         </label>
         <textarea
           id="message"
           name="message"
           required
+          maxLength={5000}
           rows={6}
           placeholder="What's on your mind?"
-          className="w-full resize-none border-[3px] border-border bg-surface-1 px-4 py-3 text-base text-text placeholder:text-text-muted/50 outline-none transition focus:border-accent lg:text-sm"
+          className="w-full resize-none border-[3px] border-border bg-surface-1 px-4 py-3 text-base text-text placeholder:text-text-muted transition-colors focus:border-accent lg:text-sm"
         />
       </div>
 
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
         <button
           type="submit"
           disabled={status === "loading" || status === "success"}
-          className="btn-hard is-primary min-h-[44px] disabled:opacity-50 disabled:cursor-not-allowed"
+          className="btn-hard is-primary disabled:opacity-50 disabled:cursor-not-allowed"
         >
-          {status === "loading" ? "Sending…" : status === "success" ? "Sent!" : "Send message"}
+          {status === "loading" ? "Sending…" : status === "success" ? "Sent" : "Send message"}
         </button>
 
         {status === "success" && (
-          <p className="font-mono text-xs text-text-muted">
+          <output className="font-mono text-xs text-text-muted">
             Message received. I'll get back to you soon.
+          </output>
+        )}
+        {status === "error" && (
+          <p role="alert" className="font-mono text-xs text-accent">
+            {errorMsg}
           </p>
         )}
-        {status === "error" && <p className="font-mono text-xs text-red-500">{errorMsg}</p>}
       </div>
     </form>
   );

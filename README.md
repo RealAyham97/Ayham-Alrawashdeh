@@ -1,15 +1,16 @@
 # Aiham AlRawashdeh — Portfolio
 
-Single-page Next.js portfolio. Static + ISR-ready, no backend.
+Next.js portfolio. Every page is static; the only server code is the contact form action, which sends mail through Resend.
 
 ## Stack
 
-Next.js 15 · React 19 · TypeScript · Tailwind v4 · shadcn/ui · Framer Motion · Recharts · Biome · Vitest.
+Next.js 15 · React 19 · TypeScript · Tailwind v4 · Motion · Resend · Biome · Vitest.
 
 ## Develop
 
 ```bash
 pnpm install
+cp .env.example .env.local # fill in to send real contact mail
 pnpm dev
 ```
 
@@ -27,12 +28,8 @@ pnpm build && pnpm start
 
 ## Deploy
 
-Push to GitHub. Connect the repo on https://vercel.com → import → defaults work. Set custom domain in Vercel project settings.
+Push to GitHub. Connect the repo on https://vercel.com → import → add the keys from `.env.example`. Set custom domain in Vercel project settings.
 
 ## Content
 
 All content lives in `/content/*.ts` as typed modules. Update profile, projects, KPIs there; no other code changes needed.
-
-## Design spec
-
-`docs/superpowers/specs/2026-05-02-aiham-portfolio-design.md`.

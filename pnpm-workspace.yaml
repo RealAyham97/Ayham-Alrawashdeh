@@ -3,3 +3,12 @@ allowBuilds:
   '@vercel/speed-insights': true
   esbuild: true
   sharp: true
+# Security patches for packages that Next.js and jsdom pull in. Drop each one
+# once the parent asks for a fixed version itself (check with `pnpm audit`).
+overrides:
+  form-data: ^4.0.6
+  nanoid: ^3.3.18
+  next>postcss: ^8.5.23
+  sharp: ^0.35.5
+  source-map-js: ^1.2.2
+  ws: ^8.23.0

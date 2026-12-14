@@ -1,7 +1,7 @@
 // Contact email and phone are intentionally NOT stored here. Messages are
 // delivered through the /contact form, whose recipient lives in the
-// CONTACT_EMAIL environment variable (see .env.example), so the address is
-// never committed to the public repo or shipped to the client.
+// CONTACT_EMAIL environment variable (see .env.example). The CV at resumeUrl
+// is public and does list both.
 export const profile = {
   name: "Aiham AlRawashdeh",
   role: "Full-Stack Developer & Digital Marketer",

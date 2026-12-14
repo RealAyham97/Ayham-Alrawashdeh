@@ -6,7 +6,7 @@ export type ContactResult = { status: "success" } | { status: "error"; message: 
 
 const UNAVAILABLE: ContactResult = {
   status: "error",
-  message: "Contact is temporarily unavailable. Please try again later.",
+  message: "Your message couldn't be sent. Try again later, or reach me on LinkedIn.",
 };
 
 function escapeHtml(s: string): string {
@@ -18,18 +18,33 @@ function escapeHtml(s: string): string {
     .replaceAll("'", "&#39;");
 }
 
+/** A trimmed text field. Anything else a caller might post, like a file, is "". */
+function text(formData: FormData, key: string): string {
+  const value = formData.get(key);
+  return typeof value === "string" ? value.trim() : "";
+}
+
 export async function sendContactEmail(formData: FormData): Promise<ContactResult> {
-  const name = (formData.get("name") as string)?.trim();
-  const email = (formData.get("email") as string)?.trim();
-  const message = (formData.get("message") as string)?.trim();
+  // Hidden from people (see ContactForm), so only bots fill it in. Report
+  // success so they don't adapt.
+  if (formData.get("topic")) return { status: "success" };
+
+  const name = text(formData, "name");
+  const email = text(formData, "email");
+  const message = text(formData, "message");
 
   if (!name || !email || !message) {
-    return { status: "error", message: "All fields are required." };
+    return { status: "error", message: "Add your name, email, and message, then send again." };
+  }
+
+  // Checked before the pattern below, which is slow on very long input.
+  if (name.length > 100 || email.length > 254 || message.length > 5000) {
+    return { status: "error", message: "That's too long. Shorten your message, then send again." };
   }
 
   const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   if (!emailRegex.test(email)) {
-    return { status: "error", message: "Please enter a valid email address." };
+    return { status: "error", message: "Enter an email address like name@example.com." };
   }
 
   // Recipient and API key live in env vars so nothing sensitive is committed.
