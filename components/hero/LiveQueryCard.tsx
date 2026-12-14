@@ -19,8 +19,8 @@ const SCENES: Scene[] = [
     query:
       "SELECT   source,\n         COUNT(*) AS visits\nFROM     portfolio_traffic\nWHERE    month = '2025-05'\nGROUP BY source;",
     bars: [
-      { label: "LINKEDIN", value: 412 },
-      { label: "DIRECT", value: 318, highlight: true },
+      { label: "LINKEDIN", value: 412, highlight: true },
+      { label: "DIRECT", value: 318 },
       { label: "GITHUB", value: 247 },
       { label: "REFERRAL", value: 89 },
     ],
@@ -98,11 +98,11 @@ export function LiveQueryCard() {
   const reducedMotion = useReducedMotion();
 
   useEffect(() => {
-    if (paused) return;
+    if (paused || reducedMotion) return;
     const delay = index === 0 ? 6000 : 5000;
     const t = setTimeout(() => setIndex((i) => (i + 1) % SCENES.length), delay);
     return () => clearTimeout(t);
-  }, [index, paused]);
+  }, [index, paused, reducedMotion]);
 
   const scene = SCENES[index];
   const maxVal = Math.max(...scene.bars.map((b) => b.value));
@@ -112,9 +112,10 @@ export function LiveQueryCard() {
   }`;
 
   return (
-    <div
+    <section
       className="shadow-hard box-border w-full overflow-hidden border-[3px] border-border bg-surface-1 font-mono"
-      aria-live="polite"
+      // Not a live region: it advances on a timer, so it would interrupt screen
+      // readers every few seconds.
       aria-label={ariaLabel}
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -135,7 +136,7 @@ export function LiveQueryCard() {
           }
           aria-hidden
         />
-        <span className="text-[10px] font-bold uppercase tracking-[0.14em]">
+        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.14em]">
           {scene.header} · LIVE QUERY
         </span>
       </div>
@@ -151,7 +152,7 @@ export function LiveQueryCard() {
         >
           {/* SQL block */}
           <pre
-            className="whitespace-pre-wrap px-2.5 py-3 text-[11.5px]"
+            className="whitespace-pre-wrap px-2.5 py-3 text-[0.7188rem]"
             style={{ minHeight: Math.max(MAX_LINES * LINE_H_PX, 110), lineHeight: "22px" }}
           >
             {tokenizeSQL(scene.query)}
@@ -188,8 +189,8 @@ export function LiveQueryCard() {
             {scene.bars.map((bar) => (
               <div
                 key={bar.label}
-                className="flex-1 text-center text-[10px] font-bold uppercase lg:text-[8px]"
-                style={{ letterSpacing: "0.08em", color: "var(--text-muted)" }}
+                className="flex-1 text-center text-[0.6875rem] font-bold uppercase lg:text-[0.625rem] xl:text-[0.6875rem]"
+                style={{ letterSpacing: "0.02em", color: "var(--text-muted)" }}
               >
                 {bar.label}
               </div>
@@ -198,13 +199,13 @@ export function LiveQueryCard() {
 
           {/* Footer */}
           <div
-            className="px-2.5 pt-1 pb-2.5 text-[10px] font-bold uppercase lg:text-[8.5px]"
-            style={{ letterSpacing: "0.14em", color: "var(--text-muted)" }}
+            className="px-2.5 pt-1 pb-2.5 text-[0.6875rem] font-bold uppercase"
+            style={{ letterSpacing: "0.04em", color: "var(--text-muted)" }}
           >
             {scene.footer}
           </div>
         </motion.div>
       </AnimatePresence>
-    </div>
+    </section>
   );
 }

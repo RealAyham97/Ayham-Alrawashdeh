@@ -249,23 +249,23 @@ export function ItExperienceCard() {
           className="block h-[7px] w-[7px] flex-none"
           style={{
             backgroundColor: "var(--accent)",
-            animation: "itCardDot 2s ease-in-out infinite",
+            animation: reduceMotion ? undefined : "itCardDot 2s ease-in-out infinite",
           }}
           aria-hidden
         />
-        <span className="text-[10px] font-bold uppercase tracking-[0.14em]">
+        <span className="text-[0.6875rem] font-bold uppercase tracking-[0.14em]">
           JOBS_HELD · LIVE QUERY
         </span>
       </div>
 
       {/* SQL */}
-      <pre className="m-0 whitespace-pre-wrap px-2.5 pt-2.5 text-[11px] leading-[1.8]">
+      <pre className="m-0 whitespace-pre-wrap px-2.5 pt-2.5 text-[0.6875rem] leading-[1.8]">
         {tokenizeSQL(query)}
       </pre>
 
       {/* Interaction hint, styled as a SQL comment; fades after first use */}
       <div
-        className="px-2.5 pb-2.5 text-[11px]"
+        className="px-2.5 pb-2.5 text-[0.6875rem]"
         style={{
           color: "var(--text-muted)",
           opacity: interacted ? 0 : 0.8,
@@ -304,7 +304,7 @@ export function ItExperienceCard() {
                 }}
                 aria-label={`${job.company}: ${job.role}, ${months[idx]} months`}
                 aria-pressed={isActive}
-                className="flex h-full flex-1 cursor-pointer items-end border-0 bg-transparent p-0 outline-none focus-visible:outline-[3px] focus-visible:outline-accent"
+                className="flex h-full flex-1 cursor-pointer items-end border-0 bg-transparent p-0"
               >
                 <span
                   className="block w-full border-2 border-b-0 border-border"
@@ -331,7 +331,7 @@ export function ItExperienceCard() {
           {JOBS.map((job, idx) => (
             <div
               key={job.id}
-              className="flex-1 overflow-hidden text-ellipsis border-2 px-0.5 py-[3px] text-center text-[9px] font-bold uppercase tracking-[0.06em] lg:text-[8px]"
+              className="flex-1 overflow-hidden text-ellipsis border-2 py-0.5 text-center text-[0.625rem] font-bold uppercase lg:text-[0.6875rem]"
               style={
                 idx === selectedIdx
                   ? {
@@ -350,7 +350,7 @@ export function ItExperienceCard() {
 
       {/* Result divider */}
       <div
-        className="flex justify-between gap-2 border-t-[3px] border-border px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.16em]"
+        className="flex justify-between gap-2 border-t-[3px] border-border px-2.5 py-1 text-[0.6875rem] font-bold uppercase tracking-[0.1em]"
         style={{ background: "var(--background)", color: "var(--text-muted)" }}
       >
         <span>1 row returned</span>
@@ -365,23 +365,23 @@ export function ItExperienceCard() {
         style={{ background: "var(--background)" }}
       >
         <div className="flex items-baseline justify-between gap-2.5">
-          <div className="font-display text-[17px] leading-[1.05] tracking-[-0.02em] text-text">
+          <div className="font-display text-[1.0625rem] leading-[1.05] tracking-[-0.02em] text-text">
             {active.company}
           </div>
-          <div className="whitespace-nowrap text-[10px] font-bold uppercase tracking-[0.1em] text-text-muted">
+          <div className="whitespace-nowrap text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-text-muted">
             {months[selectedIdx]} MO
           </div>
         </div>
-        <div className="mt-0.5 text-[10.5px] leading-[1.7] text-text-muted">
+        <div className="mt-0.5 text-[0.6875rem] leading-[1.7] text-text-muted">
           {active.role} · {active.location}
         </div>
-        <div className="mt-px text-[9.5px] font-bold uppercase tracking-[0.12em] text-text-muted">
+        <div className="mt-px text-[0.6875rem] font-bold uppercase tracking-[0.08em] text-text-muted">
           {fmtMonth(active.start)} - {fmtMonth(active.end)}
         </div>
 
         <ul className="m-0 mt-2.5 flex list-none flex-col gap-1.5 p-0">
           {active.bullets.map((b) => (
-            <li key={b} className="flex gap-2 text-[10.5px] leading-[1.55] text-text">
+            <li key={b} className="flex gap-2 text-[0.6875rem] leading-[1.55] text-text">
               <span className="flex-none font-bold text-accent" aria-hidden>
                 –
               </span>
@@ -394,7 +394,7 @@ export function ItExperienceCard() {
           {active.stack.map((s) => (
             <span
               key={s}
-              className="border-2 border-border px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-[0.08em] lg:text-[8px] text-text-muted"
+              className="border-2 border-border px-1.5 py-0.5 text-[0.6875rem] font-bold uppercase tracking-[0.04em] text-text-muted"
             >
               {s}
             </span>

@@ -20,6 +20,10 @@ const LINKS = [
 // than hardcoded, so the two can never drift apart.
 const CITY = profile.location.split(",")[0].trim();
 
+// A post under /blog still belongs to Blog.
+const isCurrent = (pathname: string, href: string) =>
+  pathname === href || pathname.startsWith(`${href}/`);
+
 export function SiteNav({ initialTime }: { initialTime?: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
@@ -97,18 +101,18 @@ export function SiteNav({ initialTime }: { initialTime?: string }) {
 
   const linkClass = (isActive: boolean) =>
     cn(
-      "flex min-h-[44px] items-center font-mono text-[12px] font-bold uppercase tracking-[0.16em]",
-      isActive ? "text-second" : "text-text-muted hover:text-text",
+      "flex min-h-[44px] items-center font-mono text-[0.75rem] font-bold uppercase tracking-[0.16em]",
+      isActive ? "block-second px-3" : "text-text-muted hover:text-text",
     );
 
   return (
     <>
       <header ref={headerRef} className="rule-b relative z-50 bg-background">
-        <nav className="u-gutter flex items-center justify-between gap-4 py-3.5">
+        <nav className="u-gutter flex flex-wrap items-center justify-between gap-x-4 gap-y-2 py-3.5">
           <Link
             href="/"
             onClick={() => setOpen(false)}
-            className="block-accent font-display px-2.5 py-1 text-[15px] tracking-[-0.02em]"
+            className="block-accent font-display inline-flex min-h-[44px] items-center px-2.5 py-1 lg:min-h-0 text-[0.9375rem] tracking-[-0.02em]"
           >
             AIHAM R.
           </Link>
@@ -116,13 +120,14 @@ export function SiteNav({ initialTime }: { initialTime?: string }) {
           {/* Desktop links — filled teal pill marks the active route */}
           <ul className="hidden items-center gap-1.5 lg:flex">
             {LINKS.map((l) => {
-              const isActive = pathname === l.href;
+              const isActive = isCurrent(pathname, l.href);
               return (
                 <li key={l.label}>
                   <Link
                     href={l.href}
+                    aria-current={isActive ? "page" : undefined}
                     className={cn(
-                      "block border-2 px-2.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.12em]",
+                      "block border-2 px-2.5 py-1.5 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.12em]",
                       isActive
                         ? "block-second"
                         : "border-transparent text-text-muted hover:border-border hover:text-text",
@@ -136,7 +141,7 @@ export function SiteNav({ initialTime }: { initialTime?: string }) {
           </ul>
 
           <div className="flex items-center gap-2.5">
-            <span className="hidden font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-text-muted sm:inline">
+            <span className="hidden font-mono text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-text-muted sm:inline">
               {CITY} {clock ? <LiveLocalTime initial={clock} /> : null}
             </span>
             <ThemeToggle />
@@ -146,7 +151,7 @@ export function SiteNav({ initialTime }: { initialTime?: string }) {
               aria-expanded={open}
               aria-controls="mobile-nav"
               onClick={() => setOpen((o) => !o)}
-              className="shadow-hard-sm inline-flex min-h-[44px] items-center border-[3px] border-border px-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] lg:hidden"
+              className="shadow-hard-sm inline-flex min-h-[44px] items-center border-[3px] border-border px-3 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.1em] lg:hidden"
             >
               Menu
             </button>
@@ -165,7 +170,8 @@ export function SiteNav({ initialTime }: { initialTime?: string }) {
                   <Link
                     href={l.href}
                     onClick={() => setOpen(false)}
-                    className={linkClass(pathname === l.href)}
+                    aria-current={isCurrent(pathname, l.href) ? "page" : undefined}
+                    className={linkClass(isCurrent(pathname, l.href))}
                   >
                     {l.label}
                   </Link>
@@ -185,10 +191,13 @@ export function SiteNav({ initialTime }: { initialTime?: string }) {
             aria-expanded={floatOpen}
             aria-controls="floating-nav"
             onClick={() => setFloatOpen((o) => !o)}
-            className="shadow-hard flex h-[46px] w-[46px] flex-col items-center justify-center gap-[5px] border-[3px] border-border bg-background"
+            className="shadow-hard flex h-12 w-12 flex-col items-center justify-center gap-1 border-[3px] border-border bg-background"
           >
             {floatOpen ? (
-              <span className="font-mono text-[15px] font-bold leading-none text-text" aria-hidden>
+              <span
+                className="font-mono text-[0.9375rem] font-bold leading-none text-text"
+                aria-hidden
+              >
                 ✕
               </span>
             ) : (
@@ -204,7 +213,7 @@ export function SiteNav({ initialTime }: { initialTime?: string }) {
             <nav
               id="floating-nav"
               aria-label="Navigation"
-              className="shadow-hard w-[210px] border-[3px] border-border bg-background"
+              className="shadow-hard w-[232px] border-[3px] border-border bg-background"
             >
               <ul className="flex flex-col px-3 py-1.5">
                 {LINKS.map((l) => (
@@ -212,7 +221,8 @@ export function SiteNav({ initialTime }: { initialTime?: string }) {
                     <Link
                       href={l.href}
                       onClick={() => setFloatOpen(false)}
-                      className={linkClass(pathname === l.href)}
+                      aria-current={isCurrent(pathname, l.href) ? "page" : undefined}
+                      className={linkClass(isCurrent(pathname, l.href))}
                     >
                       {l.label}
                     </Link>
@@ -220,7 +230,7 @@ export function SiteNav({ initialTime }: { initialTime?: string }) {
                 ))}
               </ul>
               <div className="rule-t flex items-center justify-between gap-2 px-3 py-2">
-                <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-text-muted">
+                <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-text-muted">
                   {CITY} {clock ? <LiveLocalTime initial={clock} /> : null}
                 </span>
                 <ThemeToggle />

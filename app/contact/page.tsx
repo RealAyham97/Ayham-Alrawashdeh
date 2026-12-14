@@ -18,25 +18,18 @@ export default function ContactPage() {
     <>
       <SiteNav />
       <main>
-        <section className="mx-auto max-w-6xl px-6 pt-10 pb-4 md:pb-8">
+        <section className="u-gutter rule-b pt-8 pb-8">
           <Reveal>
-            <h1
-              className="font-display italic text-text/80 leading-none"
-              style={{ fontSize: "clamp(3.5rem, 8vw, 5rem)" }}
-            >
-              Contact
-            </h1>
+            <h1 className="t-display-l text-text">Contact</h1>
           </Reveal>
         </section>
 
-        <section className="mx-auto max-w-6xl px-6 py-12 md:py-16">
-          <div className="grid gap-16 md:grid-cols-[1fr_1.6fr]">
+        <section className="u-gutter py-10 lg:py-12">
+          <div className="grid gap-10 md:grid-cols-[1fr_1.6fr] md:gap-12">
             {/* Contact details */}
             <Reveal className="space-y-8">
-              <div className="space-y-1">
-                <p className="font-mono text-xs uppercase tracking-wider text-text-muted">
-                  Let's talk
-                </p>
+              <div className="space-y-2">
+                <p className="t-mono-eyebrow text-text-muted">Let's talk</p>
                 <p className="text-text-muted leading-relaxed">
                   Whether it's a project, a question, or just a hello, send a note with the form and
                   I'll get back to you.
@@ -49,10 +42,10 @@ export default function ContactPage() {
                     href={profile.socials.linkedin}
                     target="_blank"
                     rel="noreferrer noopener"
-                    className="group flex items-center gap-3 text-sm text-text-muted transition hover:text-text"
+                    className="group flex items-center gap-3 text-sm text-text-muted hover:text-text"
                   >
-                    <span className="flex h-9 w-9 items-center justify-center border border-border transition group-hover:border-accent">
-                      <Linkedin size={14} />
+                    <span className="flex h-11 w-11 items-center justify-center border-[3px] border-border group-hover:bg-surface-2">
+                      <Linkedin size={18} />
                     </span>
                     LinkedIn
                   </a>

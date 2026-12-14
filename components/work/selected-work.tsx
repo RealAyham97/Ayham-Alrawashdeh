@@ -8,7 +8,7 @@ export function SelectedWork() {
 
   return (
     <section id="work" className="rule-b">
-      <h2 className="t-mono-eyebrow px-5 pt-10 pb-2 text-text-muted lg:px-14">Selected Work</h2>
+      <h2 className="t-mono-eyebrow px-5 pt-10 pb-2 text-text-muted lg:px-10">Selected Work</h2>
       {featured && <FeaturedProject project={featured} />}
       <ProjectLedger projects={rest} />
     </section>

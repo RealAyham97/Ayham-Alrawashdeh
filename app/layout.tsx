@@ -1,4 +1,5 @@
 import "./globals.css";
+import { JsonLd } from "@/components/json-ld";
 import { ThemeProvider } from "@/components/theme-provider";
 import { profile } from "@/content/profile";
 import { services } from "@/content/services";
@@ -6,7 +7,7 @@ import { SITE_URL } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
-import { Archivo, Archivo_Black, JetBrains_Mono } from "next/font/google";
+import { Archivo, Archivo_Black, IBM_Plex_Sans_Arabic, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
 
 const GITHUB_URL = "https://github.com/RealAyham97";
@@ -28,6 +29,16 @@ const display = Archivo_Black({
   weight: "400",
   variable: "--font-archivo-black",
   display: "swap",
+});
+
+// Not preloaded: only the /ar routes and the language links use it, and
+// unicode-range keeps it from downloading anywhere else.
+const arabic = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic"],
+  weight: ["400", "500", "700"],
+  variable: "--font-plex-arabic",
+  display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
@@ -106,14 +117,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} ${display.variable}`}
+      className={`${sans.variable} ${mono.variable} ${display.variable} ${arabic.variable}`}
     >
       <head>
-        <script
-          type="application/ld+json"
-          // biome-ignore lint/security/noDangerouslySetInnerHtml: static, not user input
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
-        />
+        <JsonLd data={personJsonLd} />
       </head>
       <body>
         <ThemeProvider>{children}</ThemeProvider>

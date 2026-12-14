@@ -24,10 +24,10 @@ export function ThemeToggle({ className }: { className?: string }) {
   return (
     <button
       type="button"
-      aria-label="Toggle color theme"
+      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
       onClick={onToggle}
       className={cn(
-        "shadow-hard-sm inline-flex min-h-[44px] items-center border-[3px] border-border px-3 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.1em] lg:min-h-0",
+        "shadow-hard-sm inline-flex min-h-[44px] items-center border-[3px] border-border px-3 py-1.5 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.1em] lg:min-h-0",
         className,
       )}
     >

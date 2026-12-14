@@ -1,5 +1,6 @@
 "use client";
 
+import { useZoomable } from "@/hooks/use-zoomable";
 import { useEffect, useRef, useState } from "react";
 import { SeoLaptopMockup } from "./SeoLaptopMockup";
 import { Laptop } from "./laptop";
@@ -36,27 +37,15 @@ const TITLE_OPACITY: Stop[] = [
   { at: 1.0, v: 0.32 },
 ];
 
-// ── Desktop stops ──
-const CX_DESKTOP: Stop[] = [
+const CX_STOPS: Stop[] = [
   { at: 0.0, v: 0.72 },
   { at: 0.5, v: 0.5 },
   { at: 1.0, v: 0.5 },
 ];
-const CY_DESKTOP: Stop[] = [
+const CY_STOPS: Stop[] = [
   { at: 0.0, v: 0.36 },
   { at: 0.5, v: 0.56 },
   { at: 1.0, v: 0.56 },
-];
-
-// ── Mobile stops: laptop starts centered below title ──
-const CX_MOBILE: Stop[] = [
-  { at: 0.0, v: 0.5 },
-  { at: 1.0, v: 0.5 },
-];
-const CY_MOBILE: Stop[] = [
-  { at: 0.0, v: 0.68 },
-  { at: 0.5, v: 0.68 },
-  { at: 1.0, v: 0.68 },
 ];
 
 // Fixed laptop dimensions at scale=1.
@@ -65,8 +54,8 @@ const CY_MOBILE: Stop[] = [
 const LAPTOP_W = 480;
 // The base bar sticks out 5% on each side of the lid.
 const BASE_OVERHANG = 1.1;
-// Max zoom on mobile — kept small so the laptop never outgrows the viewport.
-const MOBILE_MAX_SCALE = 1.05;
+// u-gutter on both sides of the static layout.
+const GUTTERS = 40;
 
 type Props = {
   /** Scroll runway in vh. Longer = slower zoom. @default 250 */
@@ -76,17 +65,12 @@ type Props = {
 export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
   const wrapRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  // Same rule as the IT card: the zoom runs on wide, motion-allowed screens and
+  // the laptop sits still under the title everywhere else.
+  const zoom = useZoomable();
 
   useEffect(() => {
-    const mq = window.matchMedia("(max-width: 767px)");
-    setIsMobile(mq.matches);
-    const handler = (e: MediaQueryListEvent) => setIsMobile(e.matches);
-    mq.addEventListener("change", handler);
-    return () => mq.removeEventListener("change", handler);
-  }, []);
-
-  useEffect(() => {
+    if (!zoom) return;
     let raf = 0;
     const tick = () => {
       raf = 0;
@@ -108,20 +92,11 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
       window.removeEventListener("resize", onScroll);
       if (raf) cancelAnimationFrame(raf);
     };
-  }, []);
+  }, [zoom]);
 
-  const cxStops = isMobile ? CX_MOBILE : CX_DESKTOP;
-  const cyStops = isMobile ? CY_MOBILE : CY_DESKTOP;
-  const scaleStops: Stop[] = isMobile
-    ? [
-        { at: 0, v: 1.0 },
-        { at: 1, v: MOBILE_MAX_SCALE },
-      ]
-    : SCALE_STOPS;
-
-  const scale = interp(progress, scaleStops);
-  const cxPct = interp(progress, cxStops) * 100;
-  const cyPct = interp(progress, cyStops) * 100;
+  const scale = interp(progress, SCALE_STOPS);
+  const cxPct = interp(progress, CX_STOPS) * 100;
+  const cyPct = interp(progress, CY_STOPS) * 100;
 
   const [vw, setVw] = useState(LAPTOP_W + 48);
   useEffect(() => {
@@ -131,32 +106,25 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
     return () => window.removeEventListener("resize", update);
   }, []);
 
-  // On mobile, size the lid so the full laptop — base overhang included —
-  // still fits inside the viewport at maximum zoom.
-  const w = isMobile
-    ? Math.min(LAPTOP_W, Math.floor((vw - 24) / (BASE_OVERHANG * MOBILE_MAX_SCALE)))
-    : LAPTOP_W;
+  // Size the lid so the full laptop, base overhang included, fits the column.
+  const w = Math.min(LAPTOP_W, Math.floor((vw - GUTTERS) / BASE_OVERHANG));
   const h = Math.round(w * (195 / 330));
 
   return (
     <section
       ref={wrapRef}
-      aria-label="Digital marketing scrollytelling intro"
-      style={{ position: "relative", height: `${scrollLengthVh}vh` }}
-      className="rule-b bg-background"
+      aria-label="Digital marketing intro"
+      className="rule-b relative bg-background zoomable:h-(--runway)"
+      style={{ "--runway": `${scrollLengthVh}vh` } as React.CSSProperties}
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        {/* Title at top-left — Contact-style heading section */}
-        <div className="u-gutter relative pt-11">
-          <h1
-            aria-label="Digital Marketing"
-            className="t-display-l text-text"
-            style={{ opacity: interp(progress, TITLE_OPACITY) }}
-          >
-            Digital <br />
-            <span className="italic text-accent">Marketing</span>
-          </h1>
-        </div>
+      <div className="u-gutter w-full overflow-hidden pt-8 pb-16 zoomable:sticky zoomable:top-0 zoomable:h-screen zoomable:pt-11">
+        <h1
+          className="t-display-l text-text"
+          style={{ opacity: zoom ? interp(progress, TITLE_OPACITY) : 1 }}
+        >
+          Digital <br />
+          <span className="text-accent">Marketing</span>
+        </h1>
 
         {/* Text alternative for the decorative SERP animation below */}
         <p className="sr-only">
@@ -164,21 +132,20 @@ export function ParallaxZoomHero({ scrollLengthVh = 250 }: Props) {
           past sponsored agency ads to this website ranking as the first organic result.
         </p>
 
-        {/* Laptop — absolutely positioned, scales via CSS transform like the IT card */}
         <div
-          style={{
-            position: "absolute",
-            left: `${cxPct}%`,
-            top: `${cyPct}%`,
-            width: w,
-            height: h,
-            transform: `translate(-50%, -50%) scale(${scale})`,
-            transformOrigin: "center center",
-            zIndex: 10,
-          }}
+          className="relative mx-auto mt-10 zoomable:absolute zoomable:top-(--cy) zoomable:left-(--cx) zoomable:z-10 zoomable:m-0 zoomable:[transform:translate(-50%,-50%)_scale(var(--zoom))]"
+          style={
+            {
+              width: w,
+              height: h,
+              "--cx": `${cxPct}%`,
+              "--cy": `${cyPct}%`,
+              "--zoom": scale,
+            } as React.CSSProperties
+          }
         >
           <Laptop width={w} height={h} baseVisible={true}>
-            <SeoLaptopMockup active={progress >= 0.6} />
+            <SeoLaptopMockup active={!zoom || progress >= 0.6} />
           </Laptop>
         </div>
       </div>

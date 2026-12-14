@@ -2,15 +2,15 @@ import { profile } from "@/content/profile";
 import { services } from "@/content/services";
 import Link from "next/link";
 
-// Touch targets need 44px of height. On desktop the rows collapse back to
-// their natural height so the footer stays a single tight band.
-const TAP = "inline-flex min-h-[44px] items-center lg:min-h-0";
+// Touch targets need 44px of height. On desktop the rows drop to the
+// 28px pointer target so the footer stays a single tight band.
+const TAP = "inline-flex min-h-[44px] items-center lg:min-h-7";
 
 export function SiteFooter() {
   return (
     <footer className="rule-t u-gutter flex flex-col gap-1 py-3 lg:flex-row lg:items-center lg:justify-between lg:gap-3 lg:py-5">
       <p
-        className={`${TAP} font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-text-muted lg:text-[10px]`}
+        className={`${TAP} font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-text-muted`}
       >
         {profile.name.toUpperCase()} {new Date().getFullYear()}
       </p>
@@ -28,7 +28,7 @@ export function SiteFooter() {
             )}
             <Link
               href={`/services/${s.slug}`}
-              className={`${TAP} font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-text-muted hover:text-second lg:text-[10px]`}
+              className={`${TAP} font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-text-muted hover:text-text`}
             >
               {s.label.en}
             </Link>
@@ -40,7 +40,7 @@ export function SiteFooter() {
         href={profile.socials.linkedin}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${TAP} font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-text-muted hover:text-second lg:text-[10px]`}
+        className={`${TAP} font-mono text-[0.6875rem] font-bold uppercase tracking-[0.14em] text-text-muted hover:text-text`}
       >
         LinkedIn
       </a>

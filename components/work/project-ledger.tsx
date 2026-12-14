@@ -14,19 +14,16 @@ export function ProjectLedger({ projects }: { projects: Project[] }) {
   return (
     <>
       <ul>
-        {projects.map((p, i) => (
+        {projects.map((p) => (
           <li key={p.slug}>
             <button
               type="button"
               onClick={() => setActive(p)}
-              className="row-hover rule-t grid w-full grid-cols-1 items-center gap-2 px-5 py-5 text-left lg:grid-cols-[44px_1fr_1.1fr_130px] lg:gap-7 lg:px-14"
+              className="row-hover rule-t grid w-full grid-cols-1 items-center gap-2 px-5 py-5 text-left lg:grid-cols-[1fr_1.1fr_130px] lg:gap-8 lg:px-10"
             >
-              <span className="font-mono text-[11px] text-text-muted">
-                {String(i + 1).padStart(2, "0")}
-              </span>
               <span className="t-display-s text-text">{p.title}</span>
               <span className="t-body-s text-text-muted">{p.summary}</span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-accent lg:text-right">
+              <span className="font-mono text-[0.6875rem] uppercase tracking-[0.12em] text-accent lg:text-right">
                 {STATUS_LABEL[p.status]}
               </span>
             </button>

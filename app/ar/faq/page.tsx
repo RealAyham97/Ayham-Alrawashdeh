@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -62,40 +63,33 @@ const faqJsonLd = {
 export default function ArabicFAQPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: static, not user input
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={faqJsonLd} />
       <SiteNav />
       <div lang="ar" dir="rtl">
         <main>
-          <section className="mx-auto max-w-6xl px-6 pt-10 pb-4 md:pb-8">
+          <section className="u-gutter rule-b pt-8 pb-8">
             <Reveal>
-              <h1
-                className="font-display italic text-text/80 leading-none"
-                style={{ fontSize: "clamp(3rem, 8vw, 5rem)" }}
-              >
-                الأسئلة الشائعة
-              </h1>
+              <h1 className="t-display-l text-text">الأسئلة الشائعة</h1>
             </Reveal>
             <Reveal>
               <Link
                 href="/faq"
-                className="mt-4 inline-block font-mono text-xs uppercase tracking-wider text-text-muted underline underline-offset-4 transition hover:text-text"
+                lang="en"
+                dir="ltr"
+                className="t-mono-label mt-2 inline-flex min-h-[44px] items-center text-text-muted underline underline-offset-4 hover:text-text"
               >
                 Read this page in English
               </Link>
             </Reveal>
           </section>
 
-          <section className="mx-auto max-w-3xl px-6 py-12 md:py-16">
-            <dl className="divide-y divide-border border-t border-border">
+          <section>
+            <dl className="divide-y-[3px] divide-border">
               {faqs.map((item) => (
                 <Reveal key={item.q}>
-                  <div className="py-6">
-                    <dt className="text-base font-medium text-text">{item.q}</dt>
-                    <dd className="mt-2 text-text-muted leading-relaxed">{item.a}</dd>
+                  <div className="u-gutter py-6">
+                    <dt className="text-lg font-bold text-text">{item.q}</dt>
+                    <dd className="t-body-l mt-2 max-w-3xl text-text-muted">{item.a}</dd>
                   </div>
                 </Reveal>
               ))}

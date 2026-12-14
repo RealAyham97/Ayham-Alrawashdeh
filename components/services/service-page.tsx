@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { profile } from "@/content/profile";
 import type { Service } from "@/content/services";
@@ -69,35 +70,20 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
 
   return (
     <main>
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: static, not user input
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: static, not user input
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: static, not user input
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={serviceJsonLd} />
+      <JsonLd data={faqJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
 
-      <section className="mx-auto max-w-6xl px-6 pt-10 pb-4 md:pb-8">
+      <section className="u-gutter rule-b pt-8 pb-8">
         <Reveal>
-          <h1
-            className="font-display italic text-text/80 leading-tight"
-            style={{ fontSize: "clamp(2.25rem, 6vw, 4rem)" }}
-          >
-            {content.h1}
-          </h1>
+          <h1 className="t-display-m max-w-5xl text-text">{content.h1}</h1>
         </Reveal>
         <Reveal>
           <Link
             href={paths[otherLocale]}
-            className="mt-4 inline-block font-mono text-xs uppercase tracking-wider text-text-muted underline underline-offset-4 transition hover:text-text"
+            lang={otherLocale}
+            dir={otherLocale === "ar" ? "rtl" : "ltr"}
+            className="t-mono-label mt-2 inline-flex min-h-[44px] items-center text-text-muted underline underline-offset-4 hover:text-text"
           >
             {OTHER_LOCALE_LINK[locale]}
           </Link>
@@ -107,7 +93,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
       {/* A plain nested container (not a margin-left hack) so the column sits
           at the inline start in both directions: left in English, right in
           Arabic. Physical margins don't mirror under dir="rtl". */}
-      <section className="mx-auto max-w-6xl px-6 py-12 md:py-16">
+      <section className="u-gutter py-10 lg:py-12">
         <div className="max-w-3xl space-y-12">
           <Reveal className="space-y-5 text-lg text-text-muted leading-relaxed">
             {content.intro.map((p) => (
@@ -116,12 +102,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
           </Reveal>
 
           <Reveal className="space-y-4">
-            <h2
-              className="font-display italic text-text"
-              style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.25rem)" }}
-            >
-              {content.offeringsTitle}
-            </h2>
+            <h2 className="t-display-s text-text">{content.offeringsTitle}</h2>
             <ul className="space-y-3 text-lg text-text-muted leading-relaxed list-disc ps-6">
               {content.offerings.map((o) => (
                 <li key={o}>{o}</li>
@@ -130,12 +111,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
           </Reveal>
 
           <Reveal className="space-y-4">
-            <h2
-              className="font-display italic text-text"
-              style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.25rem)" }}
-            >
-              {content.processTitle}
-            </h2>
+            <h2 className="t-display-s text-text">{content.processTitle}</h2>
             <ol className="space-y-3 text-lg text-text-muted leading-relaxed list-decimal ps-6">
               {content.process.map((step) => (
                 <li key={step}>{step}</li>
@@ -144,16 +120,11 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
           </Reveal>
 
           <Reveal className="space-y-2">
-            <h2
-              className="font-display italic text-text mb-4"
-              style={{ fontSize: "clamp(1.5rem, 3.5vw, 2.25rem)" }}
-            >
-              {content.faqTitle}
-            </h2>
-            <dl className="divide-y divide-border border-t border-border">
+            <h2 className="t-display-s mb-4 text-text">{content.faqTitle}</h2>
+            <dl className="rule-t divide-y-[3px] divide-border">
               {content.faqs.map((item) => (
                 <div key={item.q} className="py-5">
-                  <dt className="text-base font-medium text-text">{item.q}</dt>
+                  <dt className="text-lg font-semibold text-text">{item.q}</dt>
                   <dd className="mt-2 text-text-muted leading-relaxed">{item.a}</dd>
                 </div>
               ))}
@@ -161,10 +132,7 @@ export function ServicePage({ service, locale }: { service: Service; locale: Loc
           </Reveal>
 
           <Reveal>
-            <Link
-              href="/contact"
-              className="inline-block bg-accent px-8 py-3.5 font-mono text-sm text-accent-fg transition hover:opacity-90"
-            >
+            <Link href="/contact" className="btn-hard is-primary">
               {content.cta}
             </Link>
           </Reveal>

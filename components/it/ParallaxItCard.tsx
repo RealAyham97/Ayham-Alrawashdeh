@@ -1,5 +1,6 @@
 "use client";
 
+import { useZoomable } from "@/hooks/use-zoomable";
 import { useEffect, useRef, useState } from "react";
 import { ItExperienceCard } from "./ItExperienceCard";
 
@@ -73,18 +74,6 @@ const TITLE_OPACITY: Stop[] = [
   { at: 1.0, v: 0.32 },
 ];
 
-const CARD_W = 290;
-
-function Title({ opacity }: { opacity?: number }) {
-  return (
-    <h1 className="t-display-l text-text" style={opacity === undefined ? undefined : { opacity }}>
-      IT
-      <br />
-      <span className="italic text-accent">Services</span>
-    </h1>
-  );
-}
-
 type Props = {
   /** Scroll runway in vh. Longer = slower zoom. @default 250 */
   scrollLengthVh?: number;
@@ -97,24 +86,9 @@ export function ParallaxItCard({ scrollLengthVh = 250 }: Props) {
   // Measured untransformed card height + viewport height, so the zoom can be
   // capped to whatever actually fits.
   const [frame, setFrame] = useState({ cardH: 0, viewportH: 0 });
-  // The zoom is a desktop, motion-allowed affordance only. Below 1024px (or
-  // with reduced motion) the card is shown at rest at full column width.
-  // Defaults to on so the desktop majority renders its final structure on the
-  // server; narrow and reduced-motion clients correct on mount.
-  const [zoom, setZoom] = useState(true);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(min-width: 1024px)");
-    const motionOk = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const sync = () => setZoom(mq.matches && motionOk.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    motionOk.addEventListener("change", sync);
-    return () => {
-      mq.removeEventListener("change", sync);
-      motionOk.removeEventListener("change", sync);
-    };
-  }, []);
+  // The zoom is a desktop, motion-allowed affordance only; everywhere else the
+  // `zoomable:` classes below leave the card at rest at full column width.
+  const zoom = useZoomable();
 
   // Measure the card at its natural size (offsetHeight is pre-transform) and
   // re-measure whenever it or the viewport changes, so the cap stays honest
@@ -159,17 +133,6 @@ export function ParallaxItCard({ scrollLengthVh = 250 }: Props) {
     };
   }, [zoom]);
 
-  if (!zoom) {
-    return (
-      <section aria-label="IT services" className="rule-b u-gutter pt-8 pb-7">
-        <Title />
-        <div className="mt-7">
-          <ItExperienceCard />
-        </div>
-      </section>
-    );
-  }
-
   const endScale = endScaleFor(frame.cardH, frame.viewportH);
   const scale = interp(progress, [
     { at: 0, v: START_SCALE },
@@ -178,31 +141,29 @@ export function ParallaxItCard({ scrollLengthVh = 250 }: Props) {
   const cxPct = interp(progress, CX_STOPS) * 100;
   const cyPct =
     clampCentreY(interp(progress, CY_STOPS), frame.cardH * scale, frame.viewportH) * 100;
-  const titleOpacity = interp(progress, TITLE_OPACITY);
+  const titleOpacity = zoom ? interp(progress, TITLE_OPACITY) : 1;
 
   return (
     <section
       ref={wrapRef}
-      aria-label="IT experience scrollytelling"
-      style={{ position: "relative", height: `${scrollLengthVh}vh` }}
-      className="rule-b bg-background"
+      aria-label="IT services"
+      className="rule-b relative bg-background zoomable:h-(--runway)"
+      style={{ "--runway": `${scrollLengthVh}vh` } as React.CSSProperties}
     >
-      <div className="sticky top-0 h-screen w-full overflow-hidden">
-        <div className="u-gutter relative pt-11">
-          <Title opacity={titleOpacity} />
-        </div>
+      <div className="u-gutter w-full pt-8 pb-8 zoomable:sticky zoomable:top-0 zoomable:h-screen zoomable:overflow-hidden zoomable:pt-11">
+        <h1 className="t-display-l text-text" style={{ opacity: titleOpacity }}>
+          IT
+          <br />
+          <span className="text-accent">Services</span>
+        </h1>
 
+        {/* 22.5rem is wide enough that the longest axis label fits its column. */}
         <div
           ref={cardRef}
-          style={{
-            position: "absolute",
-            left: `${cxPct}%`,
-            top: `${cyPct}%`,
-            width: CARD_W,
-            transform: `translate(-50%, -50%) scale(${scale})`,
-            transformOrigin: "center center",
-            zIndex: 10,
-          }}
+          className="mt-8 zoomable:absolute zoomable:top-(--cy) zoomable:left-(--cx) zoomable:z-10 zoomable:mt-0 zoomable:w-[22.5rem] zoomable:[transform:translate(-50%,-50%)_scale(var(--zoom))]"
+          style={
+            { "--cx": `${cxPct}%`, "--cy": `${cyPct}%`, "--zoom": scale } as React.CSSProperties
+          }
         >
           <ItExperienceCard />
         </div>

@@ -42,12 +42,12 @@ export function IndexBand() {
           className="row-hover row-zebra rule-t u-gutter flex flex-col gap-3 py-4 lg:flex-row lg:items-center lg:justify-between lg:gap-6"
         >
           <div className="flex items-center gap-3.5">
-            <span className="block-accent font-display grid h-[34px] w-[34px] flex-none place-items-center text-[15px]">
+            <span className="block-accent font-display grid h-[34px] w-[34px] flex-none place-items-center text-[0.9375rem]">
               {row.num}
             </span>
             <h3 className="t-display-s text-text">{row.label}</h3>
           </div>
-          <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-text-muted lg:whitespace-nowrap">
+          <span className="font-mono text-[0.6875rem] font-bold uppercase tracking-[0.1em] text-text-muted lg:whitespace-nowrap">
             {row.tools.join(" · ")} →
           </span>
         </Link>

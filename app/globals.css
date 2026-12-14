@@ -1,5 +1,12 @@
 @import "tailwindcss";
 
+/* Where the scroll-zoom intros run. Keep in step with hooks/use-zoomable.ts. */
+@custom-variant zoomable {
+  @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+    @slot;
+  }
+}
+
 @theme {
   --font-display: var(--font-archivo-black);
   --font-sans: var(--font-archivo);
@@ -24,8 +31,9 @@
   --text-muted: oklch(0.45 0 0);
   --border: oklch(0.18 0 0);
   --accent: oklch(0.49 0.17 27);
+  --accent-fill: var(--accent);
   --accent-fg: oklch(0.985 0 0);
-  --second: #0f8a7e;
+  --second: #108d81;
   --second-fg: #14110f;
 }
 
@@ -34,16 +42,33 @@
   --surface-1: oklch(0.18 0 0);
   --surface-2: oklch(0.22 0 0);
   --text: oklch(0.95 0 0);
-  --text-muted: oklch(0.65 0 0);
+  --text-muted: oklch(0.7 0 0);
   --border: oklch(0.95 0 0);
   --accent: oklch(0.62 0.19 27);
+  /* One step darker than the text accent so white labels on it reach 4.5:1. */
+  --accent-fill: oklch(0.57 0.19 27);
   --accent-fg: oklch(0.985 0 0);
   --second: #35b3a4;
   --second-fg: #14110f;
 }
 
+@media (prefers-contrast: more) {
+  :root {
+    --text-muted: oklch(0.3 0 0);
+  }
+  .dark {
+    --text-muted: oklch(0.88 0 0);
+  }
+}
+
 * {
   border-color: var(--border);
+}
+
+/* One keyboard focus ring for every control. */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 html {
@@ -62,7 +87,7 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--accent-fg);
 }
 
@@ -111,7 +136,7 @@ body {
 .u-gutter {
   padding-inline: 20px;
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .u-gutter {
     padding-inline: 40px;
   }
@@ -125,7 +150,10 @@ body {
   font-family: var(--font-display);
   font-weight: 400;
   text-transform: uppercase;
+  overflow-wrap: break-word;
 }
+/* Display sizes are capped in vw on small screens so one long word still fits
+   when the browser text size is turned up. */
 /* Fluid, because the masthead is one unbreakable word. "ALRAWASHDEH" in
    Archivo Black measures ~8.2x its font size in width, so a fixed size
    clipped it on everything narrower than ~1250px. 11vw - 6px keeps the word
@@ -138,55 +166,66 @@ body {
   letter-spacing: -0.045em;
 }
 .t-display-l {
-  font-size: 44px;
+  font-size: min(2.75rem, 11.75vw);
   line-height: 0.88;
   letter-spacing: -0.04em;
 }
 .t-display-m {
-  font-size: 32px;
+  font-size: min(2rem, 8.55vw);
   line-height: 1;
   letter-spacing: -0.03em;
 }
 .t-display-s {
-  font-size: 22px;
+  font-size: min(1.375rem, 7vw);
   line-height: 1;
   letter-spacing: -0.03em;
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .t-display-l {
-    font-size: 76px;
+    font-size: 4.75rem;
   }
   .t-display-m {
-    font-size: 46px;
+    font-size: 2.875rem;
   }
   .t-display-s {
-    font-size: 28px;
+    font-size: 1.75rem;
   }
 }
 
 /* Body — Archivo. */
 .t-lead {
   font-family: var(--font-display);
-  font-size: 22px;
+  font-size: 1.375rem;
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .t-lead {
-    font-size: 32px;
+    font-size: 2rem;
   }
 }
 .t-body-l {
-  font-size: 16px;
+  font-size: 1.0625rem;
   line-height: 1.62;
 }
 .t-body-m {
-  font-size: 14.5px;
+  font-size: 1rem;
   line-height: 1.62;
 }
 .t-body-s {
-  font-size: 13.5px;
+  font-size: 0.9375rem;
   line-height: 1.55;
+}
+@media (min-width: 64rem) {
+  .t-body-l {
+    font-size: 1rem;
+  }
+  .t-body-m {
+    font-size: 0.9375rem;
+  }
+  .t-body-s {
+    font-size: 0.875rem;
+  }
 }
 
 /* Mono — every label, stat, and status. */
@@ -198,31 +237,33 @@ body {
   font-weight: 700;
 }
 .t-mono-eyebrow {
-  font-size: 11px;
+  font-size: 0.6875rem;
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 .t-mono-label {
-  font-size: 10.5px;
+  font-size: 0.6875rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
+  /* Long labels break rather than widen their grid cell at large text sizes. */
+  overflow-wrap: anywhere;
 }
 .t-mono-data {
-  font-size: 11.5px;
+  font-size: 0.75rem;
   line-height: 1.75;
   letter-spacing: 0.04em;
   font-weight: 400;
 }
 .t-mono-stat {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: 1.875rem;
   line-height: 1;
   letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
-@media (min-width: 1024px) {
+@media (min-width: 64rem) {
   .t-mono-stat {
-    font-size: 40px;
+    font-size: 2.5rem;
   }
 }
 
@@ -244,7 +285,8 @@ body {
 
 /* Rows: filled at rest on alternate lines, inverted on hover. No easing —
    the state change is a cut, not a transition. */
-.row-hover:hover {
+.row-hover:hover,
+.row-hover:active {
   background: var(--surface-2);
 }
 .row-zebra:nth-child(odd) {
@@ -258,7 +300,7 @@ body {
   border: 2px solid var(--border);
 }
 .block-accent {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--accent-fg);
   border: 2px solid var(--border);
 }
@@ -270,9 +312,10 @@ body {
   justify-content: center;
   border: 3px solid var(--border);
   box-shadow: 5px 5px 0 var(--border);
-  padding: 12px 18px;
+  min-height: 44px;
+  padding: 12px 20px;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -283,9 +326,45 @@ body {
   transform: translate(2px, 2px);
   box-shadow: 3px 3px 0 var(--border);
 }
+/* Pressed — the control lands on its own shadow. */
+.btn-hard:active {
+  transform: translate(5px, 5px);
+  box-shadow: none;
+}
+button.shadow-hard:hover,
+button.shadow-hard-sm:hover {
+  background: var(--surface-2);
+}
+button.shadow-hard:active,
+button.shadow-hard-sm:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
+}
 .btn-hard.is-primary {
-  background: var(--accent);
+  background: var(--accent-fill);
   color: var(--accent-fg);
+}
+
+/* Tags — stack items, post topics. */
+.tag-hard {
+  border: 2px solid var(--border);
+  padding: 4px 8px;
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  line-height: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.dialog-in {
+  animation: dialog-in 200ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
 }
 
 /* Outlined masthead line — accent fill, ink stroke. */
@@ -295,9 +374,44 @@ body {
   paint-order: stroke fill;
 }
 
+/* Arabic — one family drawn for the script. Tracking pulls joined letters
+   apart, and the tight Latin display line heights clip dots and marks. Kept
+   last so it wins over the type classes above. */
+:lang(ar) {
+  font-family: var(--font-plex-arabic), var(--font-archivo), sans-serif;
+  letter-spacing: 0;
+}
+:is(.t-display-l, .t-display-m, .t-display-s):lang(ar) {
+  font-weight: 700;
+  line-height: 1.35;
+}
+.btn-hard:lang(ar) {
+  font-size: 0.9375rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .btn-hard:hover {
     transform: none;
     box-shadow: 5px 5px 0 var(--border);
+  }
+  .btn-hard:active,
+  button.shadow-hard:active,
+  button.shadow-hard-sm:active {
+    transform: none;
+    box-shadow: none;
+  }
+  .reveal,
+  .reveal-fallback {
+    animation: none;
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+  .dialog-in {
+    animation: none;
+  }
+  @view-transition {
+    /* biome-ignore lint/correctness/noUnknownProperty: see above */
+    navigation: none;
   }
 }

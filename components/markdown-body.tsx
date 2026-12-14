@@ -22,7 +22,7 @@ function parseInline(text: string): ReactNode[] {
           href={match[3]}
           target="_blank"
           rel="noreferrer noopener"
-          className="text-accent underline underline-offset-2 transition hover:opacity-80"
+          className="text-accent underline underline-offset-2 hover:text-text"
         >
           {match[2]}
         </a>,
@@ -44,21 +44,13 @@ export function MarkdownBody({ content }: { content: string }) {
 
     if (block.startsWith("# ")) {
       elements.push(
-        <h2
-          key={i}
-          className="font-display italic text-text mt-12 mb-4"
-          style={{ fontSize: "clamp(1.75rem, 4vw, 2.5rem)" }}
-        >
+        <h2 key={i} className="t-display-s mt-12 mb-4 text-text">
           {block.slice(2)}
         </h2>,
       );
     } else if (block.startsWith("## ")) {
       elements.push(
-        <h3
-          key={i}
-          className="font-display italic text-text mt-10 mb-3"
-          style={{ fontSize: "clamp(1.4rem, 3vw, 1.75rem)" }}
-        >
+        <h3 key={i} className="font-display mt-10 mb-3 text-xl leading-tight text-text">
           {block.slice(3)}
         </h3>,
       );

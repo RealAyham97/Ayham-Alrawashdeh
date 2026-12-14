@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import { MarkdownBody } from "@/components/markdown-body";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
@@ -67,51 +68,33 @@ export default async function BlogPost({ params }: Props) {
 
   return (
     <>
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: static, not user input
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: static, not user input
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={articleJsonLd} />
+      <JsonLd data={breadcrumbJsonLd} />
       <SiteNav />
       <main>
-        <article className="mx-auto max-w-6xl px-6 pt-10 pb-12 md:pb-16">
+        <article className="u-gutter pt-8 pb-12 md:pb-16">
           <Reveal>
             <Link
               href="/blog"
-              className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-text-muted transition hover:text-text mb-8"
+              className="t-mono-label mb-6 inline-flex min-h-[44px] items-center gap-1 text-text-muted hover:text-text"
             >
               &larr; Back to blog
             </Link>
           </Reveal>
 
           <Reveal>
-            <header className="mb-10 border-b border-border pb-8">
+            <header className="rule-b mb-8 pb-8">
               <div className="flex flex-wrap items-center gap-x-4 gap-y-2 mb-4">
-                <time className="font-mono text-xs uppercase tracking-wider text-text-muted">
-                  {formatDate(post.date)}
-                </time>
+                <time className="t-mono-label text-text-muted">{formatDate(post.date)}</time>
                 <div className="flex flex-wrap gap-2">
                   {post.tags.map((tag) => (
-                    <span
-                      key={tag}
-                      className=" border border-border px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-text-muted"
-                    >
+                    <span key={tag} className="tag-hard">
                       {tag}
                     </span>
                   ))}
                 </div>
               </div>
-              <h1
-                className="font-display italic text-text leading-tight"
-                style={{ fontSize: "clamp(1.75rem, 5vw, 3rem)" }}
-              >
-                {post.title}
-              </h1>
+              <h1 className="t-display-m max-w-5xl text-text">{post.title}</h1>
               <p className="mt-4 text-lg text-text-muted leading-relaxed max-w-prose">
                 {post.description}
               </p>

@@ -13,7 +13,7 @@ export function Numbers() {
         <KpiTile
           key={n.label}
           {...n}
-          className="border-b border-border odd:border-r lg:border-b-0 lg:border-r lg:last:border-r-0"
+          className="border-b-[3px] border-border odd:border-r-[3px] lg:border-b-0 lg:border-r-[3px] lg:last:border-r-0"
         />
       ))}
     </section>

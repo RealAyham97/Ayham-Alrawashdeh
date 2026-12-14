@@ -21,7 +21,7 @@ export function Hero() {
         {/* Greeting, name, then the credentials — in that order, so the
             sentence the greeting opens is answered by the name directly
             below it rather than after the role and location. */}
-        <p className="mb-3 font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-text-muted">
+        <p className="mb-3 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-text-muted">
           Hi, my name is
         </p>
 
@@ -40,7 +40,7 @@ export function Hero() {
           </span>
         </h1>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[10.5px] font-bold uppercase tracking-[0.16em] text-text-muted">
+        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-text-muted">
           <span>{profile.role}</span>
           <span aria-hidden>·</span>
           <span>{profile.location}</span>

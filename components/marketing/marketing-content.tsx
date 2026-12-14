@@ -14,13 +14,13 @@ export function MarketingContent() {
     <>
       {/* Services band — same 1.3fr / 1fr split as IT so the pages read as siblings */}
       <section id="services" className="rule-b grid grid-cols-1 lg:grid-cols-[1.3fr_1fr]">
-        <div className="border-b border-border px-5 py-10 lg:border-b-0 lg:border-r lg:py-11 lg:pl-14 lg:pr-12">
+        <div className="border-b-[3px] border-border px-5 py-10 lg:border-b-0 lg:border-r-[3px] lg:py-12 lg:pl-10 lg:pr-12">
           <Reveal>
             <p className="t-mono-eyebrow mb-6 text-text-muted">Services</p>
             <h2 className="t-display-m text-text">
               Marketing that
               <br />
-              <span className="italic text-accent">closes the loop</span>
+              <span className="text-accent">closes the loop</span>
             </h2>
             <p className="t-body-l mt-6 max-w-[560px] text-text-muted">
               I help brands get in front of the right people and turn attention into measurable
@@ -33,41 +33,31 @@ export function MarketingContent() {
               Want the details, deliverables, and pricing approach?{" "}
               <Link
                 href="/services/digital-marketing"
-                className="text-text underline decoration-border underline-offset-4 transition hover:decoration-accent"
+                className="text-text underline decoration-border underline-offset-4 hover:decoration-accent"
               >
                 See the full digital marketing service
               </Link>
               .
             </p>
-            <Link
-              href="/contact"
-              className="mt-8 inline-flex items-center justify-center bg-accent px-[22px] py-[14px] font-mono text-[12px] uppercase tracking-[0.14em] text-accent-fg transition hover:opacity-90"
-            >
+            <Link href="/contact" className="btn-hard is-primary mt-8">
               Start a project
             </Link>
           </Reveal>
         </div>
 
         <div className="flex flex-col">
-          <p className="t-mono-eyebrow px-5 pt-10 pb-4 text-text-muted lg:pl-12 lg:pr-14 lg:pt-11">
+          <p className="t-mono-eyebrow px-5 pt-10 pb-4 text-text-muted lg:pl-10 lg:pr-10 lg:pt-12">
             What I help with
           </p>
-          {SERVICES.map((s, i) => {
+          {SERVICES.map((s) => {
             const { title, description } = splitAtColon(s);
             return (
               <div
                 key={s}
-                className="row-hover rule-t flex flex-1 flex-col justify-center px-5 py-[18px] lg:py-5 lg:pl-12 lg:pr-14"
+                className="row-hover rule-t flex flex-1 flex-col justify-center px-5 py-5 lg:px-10"
               >
-                <span className="flex items-baseline gap-3">
-                  <span className="font-mono text-[11px] text-accent">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="t-display-s text-text">{title}</span>
-                </span>
-                <span className="t-body-s mt-2 block pl-[26px] text-text-muted lg:pl-[28px]">
-                  {description}
-                </span>
+                <span className="t-display-s block text-text">{title}</span>
+                <span className="t-body-s mt-2 block text-text-muted">{description}</span>
               </div>
             );
           })}
@@ -76,20 +66,22 @@ export function MarketingContent() {
 
       {/* Experience / certification band */}
       <section className="rule-b grid grid-cols-1 lg:grid-cols-2">
-        <div className="border-b border-border px-5 py-8 lg:border-b-0 lg:border-r lg:pb-9 lg:pl-14 lg:pr-12 lg:pt-8">
+        <div className="border-b-[3px] border-border px-5 py-8 lg:border-b-0 lg:border-r-[3px] lg:px-10">
           <div className="t-mono-label text-text-muted">Experience</div>
           <p className="t-display-s mt-4 text-text" style={{ lineHeight: 1.05 }}>
             Marketing Officer
           </p>
-          <p className="mt-2 font-mono text-[12px] text-text-muted">Madeed · Since June 2026</p>
+          <p className="mt-2 font-mono text-[0.75rem] text-text-muted">Madeed · Since June 2026</p>
         </div>
 
-        <div className="px-5 py-8 lg:pb-9 lg:pl-12 lg:pr-14 lg:pt-8">
+        <div className="px-5 py-8 lg:px-10">
           <div className="t-mono-label text-text-muted">Certification</div>
           <p className="t-display-s mt-4 text-text" style={{ lineHeight: 1.05 }}>
             Mastering Social Media Marketing &amp; SEO with AI Integration
           </p>
-          <p className="mt-2 font-mono text-[12px] text-text-muted">SAE Institute Amman · 2026</p>
+          <p className="mt-2 font-mono text-[0.75rem] text-text-muted">
+            SAE Institute Amman · 2026
+          </p>
         </div>
       </section>
     </>

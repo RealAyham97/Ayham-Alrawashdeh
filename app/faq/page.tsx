@@ -1,3 +1,4 @@
+import { JsonLd } from "@/components/json-ld";
 import { Reveal } from "@/components/reveal";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
@@ -63,46 +64,32 @@ const faqJsonLd = {
 export default function FAQPage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        // biome-ignore lint/security/noDangerouslySetInnerHtml: static, not user input
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <JsonLd data={faqJsonLd} />
       <SiteNav />
       <main>
-        <section className="mx-auto max-w-6xl px-6 pt-10 pb-4 md:pb-8">
+        <section className="u-gutter rule-b pt-8 pb-8">
           <Reveal>
-            <h1
-              className="font-display italic text-text/80 leading-none"
-              style={{ fontSize: "clamp(3.5rem, 8vw, 5rem)" }}
-            >
-              FAQ
-            </h1>
+            <h1 className="t-display-l text-text">FAQ</h1>
           </Reveal>
         </section>
 
-        <section className="mx-auto max-w-3xl px-6 py-12 md:py-16">
-          <dl className="divide-y divide-border">
+        <section>
+          <dl className="divide-y-[3px] divide-border">
             {faqs.map((item, i) => (
               <Reveal key={i}>
-                <details className="group py-6">
-                  <summary className="flex cursor-pointer items-center justify-between gap-4 list-none">
-                    <dt className="text-base font-medium text-text">{item.q}</dt>
+                <details className="group">
+                  <summary className="row-hover u-gutter flex cursor-pointer list-none items-center justify-between gap-4 py-5">
+                    <dt className="text-lg font-semibold text-text">{item.q}</dt>
                     <span
-                      className="shrink-0 text-text-muted transition-transform group-open:rotate-45"
+                      className="shrink-0 text-text transition-transform group-open:rotate-45"
                       aria-hidden
                     >
                       <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-                        <path
-                          d="M8 2v12M2 8h12"
-                          stroke="currentColor"
-                          strokeWidth="1.5"
-                          strokeLinecap="round"
-                        />
+                        <path d="M8 2v12M2 8h12" stroke="currentColor" strokeWidth="3" />
                       </svg>
                     </span>
                   </summary>
-                  <dd className="mt-4 text-sm text-text-muted leading-relaxed">{item.a}</dd>
+                  <dd className="t-body-l u-gutter max-w-3xl pb-6 text-text-muted">{item.a}</dd>
                 </details>
               </Reveal>
             ))}
