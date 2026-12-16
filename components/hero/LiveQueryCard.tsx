@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
-import { useEffect, useState, type ReactNode } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
 type Bar = { label: string; value: number; highlight?: boolean };
 type Scene = {
@@ -82,7 +82,7 @@ function tokenizeSQL(query: string): ReactNode[] {
       nodes.push(
         <span
           key={`${li}-${ti}`}
-          style={{ color: SQL_KW.has(tok.toUpperCase()) ? "var(--text)" : "var(--text-muted)" }}
+          className={SQL_KW.has(tok.toUpperCase()) ? "text-text" : "text-text-muted"}
         >
           {tok}
         </span>,
@@ -121,13 +121,9 @@ export function LiveQueryCard() {
       onMouseLeave={() => setPaused(false)}
     >
       {/* Header row — inverted bar, stays visible during scene transition */}
-      <div
-        className="flex items-center gap-2 border-b-[3px] border-border px-2.5 py-1.5"
-        style={{ background: "var(--text)", color: "var(--background)" }}
-      >
+      <div className="flex items-center gap-2 border-b-[3px] border-border bg-text px-2.5 py-1.5 text-background">
         <motion.span
-          className="block h-[7px] w-[7px]"
-          style={{ backgroundColor: "var(--accent)" }}
+          className="block h-[7px] w-[7px] bg-accent"
           animate={reducedMotion ? { opacity: 1 } : { opacity: [1, 0.4, 1] }}
           transition={
             reducedMotion
@@ -166,12 +162,10 @@ export function LiveQueryCard() {
           >
             {scene.bars.map((bar) => {
               const h = Math.round((bar.value / maxVal) * BAR_H_PX);
-              const bg = bar.highlight ? "var(--accent)" : "var(--second)";
               return (
                 <motion.div
                   key={`${scene.id}-${bar.label}`}
-                  className="flex-1 border-2 border-b-0 border-border"
-                  style={{ backgroundColor: bg }}
+                  className={`flex-1 border-2 border-b-0 border-border ${bar.highlight ? "bg-accent" : "bg-second"}`}
                   animate={{ height: h }}
                   initial={{ height: 0 }}
                   transition={
@@ -189,8 +183,7 @@ export function LiveQueryCard() {
             {scene.bars.map((bar) => (
               <div
                 key={bar.label}
-                className="flex-1 text-center text-[0.6875rem] font-bold uppercase lg:text-[0.625rem] xl:text-[0.6875rem]"
-                style={{ letterSpacing: "0.02em", color: "var(--text-muted)" }}
+                className="flex-1 text-center text-[0.6875rem] font-bold uppercase tracking-[0.02em] text-text-muted lg:text-[0.625rem] xl:text-[0.6875rem]"
               >
                 {bar.label}
               </div>
@@ -198,10 +191,7 @@ export function LiveQueryCard() {
           </div>
 
           {/* Footer */}
-          <div
-            className="px-2.5 pt-1 pb-2.5 text-[0.6875rem] font-bold uppercase"
-            style={{ letterSpacing: "0.04em", color: "var(--text-muted)" }}
-          >
+          <div className="px-2.5 pt-1 pb-2.5 text-[0.6875rem] font-bold uppercase tracking-[0.04em] text-text-muted">
             {scene.footer}
           </div>
         </motion.div>

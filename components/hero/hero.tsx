@@ -25,26 +25,16 @@ export function Hero() {
           Hi, my name is
         </p>
 
-        {/* One h1, whose text is the full role phrase rather than the name
-            alone — the name by itself carried no keywords. The visual split
-            name is aria-hidden so assistive tech reads the phrase once
-            instead of hearing the name twice. */}
+        {/* One h1 holding the visible name and the role line, so it carries
+            the keywords without a hidden duplicate of the name. The spaces
+            keep the words apart in the heading's text. */}
         <h1 className="t-display-xl text-text">
-          <span className="sr-only">
-            {profile.name} — {profile.role}, {profile.location}
-          </span>
-          <span aria-hidden>
-            {FIRST_NAME}
-            <br />
-            <span className="text-outline">{LAST_NAME}</span>
+          {FIRST_NAME} <br />
+          <span className="text-outline">{LAST_NAME}</span>{" "}
+          <span className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.6875rem] font-bold uppercase leading-normal tracking-[0.16em] text-text-muted">
+            <span>{profile.role}</span> <span>·</span> <span>{profile.location}</span>
           </span>
         </h1>
-
-        <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1 font-mono text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-text-muted">
-          <span>{profile.role}</span>
-          <span aria-hidden>·</span>
-          <span>{profile.location}</span>
-        </div>
 
         <p className="mt-4 flex max-w-3xl items-start gap-2 text-text">
           <span
