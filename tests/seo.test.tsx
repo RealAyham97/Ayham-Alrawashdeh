@@ -71,3 +71,18 @@ describe("blog links", () => {
     }
   });
 });
+
+describe("share previews", () => {
+  // A page's own openGraph replaces the root one, so the image must come along.
+  it.each([
+    ["it", it_],
+    ["marketing", marketing],
+    ["contact", contact],
+    ["faq", faq],
+  ])("%s has a share image for Open Graph and X", (_, meta) => {
+    const og = meta.openGraph as { images?: unknown };
+    const tw = meta.twitter as { images?: unknown };
+    expect(og.images).toBeTruthy();
+    expect(tw.images).toBeTruthy();
+  });
+});

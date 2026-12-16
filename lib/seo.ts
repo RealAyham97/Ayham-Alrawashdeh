@@ -36,6 +36,11 @@ export function pageMeta({
   locale = "en_US",
 }: PageMetaArgs): Metadata {
   const ogTitle = `${title} · ${profile.name}`;
+  // Setting openGraph here replaces the root's, which drops the image that
+  // app/opengraph-image.tsx adds, so point back to it.
+  const images = [
+    { url: "/opengraph-image", width: 1200, height: 630, alt: `${profile.name} · ${profile.role}` },
+  ];
   const openGraph: Metadata["openGraph"] =
     type === "article"
       ? {
@@ -47,6 +52,7 @@ export function pageMeta({
           locale,
           publishedTime,
           authors: [profile.name],
+          images,
         }
       : {
           type: "website",
@@ -55,6 +61,7 @@ export function pageMeta({
           title: ogTitle,
           description,
           locale,
+          images,
         };
 
   return {
@@ -62,6 +69,6 @@ export function pageMeta({
     description,
     alternates: { canonical: path, ...(languages ? { languages } : {}) },
     openGraph,
-    twitter: { card: "summary_large_image", title: ogTitle, description },
+    twitter: { card: "summary_large_image", title: ogTitle, description, images },
   };
 }
