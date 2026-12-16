@@ -45,6 +45,14 @@ export function Hero() {
           <span aria-hidden>·</span>
           <span>{profile.location}</span>
         </div>
+
+        <p className="mt-4 flex max-w-3xl items-start gap-2 text-text">
+          <span
+            aria-hidden
+            className="mt-1.5 h-2.5 w-2.5 shrink-0 border-2 border-border bg-second"
+          />
+          {profile.availability}
+        </p>
       </section>
 
       {/* Band 3 — Ledger. The design has no visible section title here, but

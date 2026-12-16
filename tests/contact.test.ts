@@ -11,7 +11,13 @@ vi.mock("resend", () => ({
 
 function form(fields: Record<string, string | Blob> = {}) {
   const data = new FormData();
-  const all = { name: "Sara", email: "sara@example.com", message: "Hello", ...fields };
+  const all = {
+    name: "Sara",
+    email: "sara@example.com",
+    reason: "full-time",
+    message: "Hello",
+    ...fields,
+  };
   for (const [key, value] of Object.entries(all)) data.append(key, value);
   return data;
 }
@@ -33,6 +39,11 @@ describe("sendContactEmail", () => {
     expect(mail.html).toContain("&lt;b&gt;Hi&lt;/b&gt;");
   });
 
+  it("puts what the message is about in the subject, so it can be sorted at a glance", async () => {
+    await sendContactEmail(form({ reason: "freelance" }));
+    expect(send.mock.calls[0][0].subject).toBe("[Freelance project] New message from Sara");
+  });
+
   it.each([
     ["a missing message", { message: "  " }],
     ["a malformed email", { email: "sara@example" }],
@@ -40,6 +51,8 @@ describe("sendContactEmail", () => {
     ["an overlong email", { email: `${"a".repeat(250)}@example.com` }],
     ["an overlong message", { message: "a".repeat(5001) }],
     ["a file instead of text", { name: new Blob(["x"]) }],
+    ["no reason for writing", { reason: "" }],
+    ["an unknown reason", { reason: "spam" }],
   ])("rejects %s", async (_label, fields) => {
     const result = await sendContactEmail(form(fields));
     expect(result.status).toBe("error");

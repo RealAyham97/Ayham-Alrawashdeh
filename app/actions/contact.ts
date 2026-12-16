@@ -1,5 +1,6 @@
 "use server";
 
+import { contactReasons } from "@/content/contact";
 import { Resend } from "resend";
 
 export type ContactResult = { status: "success" } | { status: "error"; message: string };
@@ -32,10 +33,17 @@ export async function sendContactEmail(formData: FormData): Promise<ContactResul
   const name = text(formData, "name");
   const email = text(formData, "email");
   const message = text(formData, "message");
+  const reasonKey = text(formData, "reason");
 
   if (!name || !email || !message) {
     return { status: "error", message: "Add your name, email, and message, then send again." };
   }
+
+  // hasOwn, not `in`: "toString" and friends must not pass as a reason.
+  if (!Object.hasOwn(contactReasons, reasonKey)) {
+    return { status: "error", message: "Choose what your message is about, then send again." };
+  }
+  const reason = contactReasons[reasonKey as keyof typeof contactReasons];
 
   // Checked before the pattern below, which is slow on very long input.
   if (name.length > 100 || email.length > 254 || message.length > 5000) {
@@ -64,11 +72,12 @@ export async function sendContactEmail(formData: FormData): Promise<ContactResul
       from: "Portfolio Contact <contact@aihamalrawashdeh.com>",
       to,
       replyTo: email,
-      subject: `New message from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+      subject: `[${reason}] New message from ${name}`,
+      text: `Name: ${name}\nEmail: ${email}\nAbout: ${reason}\n\nMessage:\n${message}`,
       html: `
         <p><strong>Name:</strong> ${escapeHtml(name)}</p>
         <p><strong>Email:</strong> <a href="mailto:${escapeHtml(email)}">${escapeHtml(email)}</a></p>
+        <p><strong>About:</strong> ${reason}</p>
         <hr />
         <p>${escapeHtml(message).replace(/\n/g, "<br />")}</p>
       `,

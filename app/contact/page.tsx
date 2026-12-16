@@ -30,9 +30,9 @@ export default function ContactPage() {
             <Reveal className="space-y-8">
               <div className="space-y-2">
                 <p className="t-mono-eyebrow text-text-muted">Let's talk</p>
+                <p className="text-text-muted leading-relaxed">{profile.availability}</p>
                 <p className="text-text-muted leading-relaxed">
-                  Whether it's a project, a question, or just a hello, send a note with the form and
-                  I'll get back to you.
+                  Tell me what you need and I'll reply within 24 hours.
                 </p>
               </div>
 

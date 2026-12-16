@@ -1,9 +1,15 @@
 "use client";
 
 import { sendContactEmail } from "@/app/actions/contact";
+import { contactReasons } from "@/content/contact";
 import { useState } from "react";
 
 type Status = "idle" | "loading" | "success" | "error";
+
+declare global {
+  // Set by the Google tag in the root layout; missing when a blocker stops it.
+  var gtag: ((...args: unknown[]) => void) | undefined;
+}
 
 export function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
@@ -23,6 +29,9 @@ export function ContactForm() {
 
       if (result.status === "success") {
         setStatus("success");
+        // GA4's recommended event for a contact; marking it a key event in
+        // Analytics turns it into a conversion.
+        window.gtag?.("event", "generate_lead", { lead_type: formData.get("reason") });
         (e.target as HTMLFormElement).reset();
       } else {
         setErrorMsg(result.message);
@@ -72,6 +81,27 @@ export function ContactForm() {
           />
         </div>
       </div>
+
+      <fieldset className="space-y-2">
+        <legend className="t-mono-label mb-2 text-text-muted">What's this about?</legend>
+        <div className="flex flex-wrap gap-x-6">
+          {Object.entries(contactReasons).map(([value, label]) => (
+            <label
+              key={value}
+              className="flex min-h-[44px] cursor-pointer items-center gap-2 text-base text-text lg:text-sm"
+            >
+              <input
+                type="radio"
+                name="reason"
+                value={value}
+                required
+                className="h-4 w-4 accent-accent"
+              />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <div className="space-y-2">
         <label htmlFor="message" className="t-mono-label block text-text-muted">
